@@ -1,0 +1,9 @@
+export default {
+  title: 'تحليلات الأعمال', lectures: true, cloth: '#774a6e', spine: '#573350', glow: '#dcb0d2',
+  motif: '<path class="soft" d="M30 16 V108 H176"/><rect class="soft" x="46" y="80" width="16" height="28" rx="2"/><rect class="soft" x="74" y="66" width="16" height="42" rx="2"/><rect class="soft" x="102" y="72" width="16" height="36" rx="2"/><rect class="soft" x="130" y="48" width="16" height="60" rx="2"/><path d="M40 92 C 70 84, 84 60, 108 62 S 150 36, 168 22"/><circle class="dot" cx="168" cy="22" r="6"/>',
+  aboutFull: 'المنهج كله في 9 محاضرات مقسمة بالموضوع: الفصول الستة، والإكسل، والذكاء الاصطناعي، ودراسة الحالة الختامية، بالجداول والأرقام زي ما الدكتور عرضها، ومع كل فكرة مثال بسيط من محل كشري في إسكندرية.',
+  aboutSummary: 'التعريفات والمقارنات والدوال بنتايجها وحسابات دراسة الحالة من الـ9 محاضرات في جداول مضغوطة، لآخر مراجعة قبل الامتحان.',
+  howFull: '<b>ازاي تذاكر من الكتاب ده</b>المنهج متقسم 9 محاضرات بالموضوع، من سلايدز د. أحمد سليمان وكتاب «تحليل الأعمال في البيئة الرقمية». أي جزء عليه علامة <em>«من الكتاب»</em> موجود في الكتاب بس ومش في السلايدز، ومنه الفصل الرابع والخامس كلهم. المربعات المنقطة «مثال من عندي» أمثلة بسيطة من محل كشري «أبو ياسين» في سيدي جابر وبنته نور اللي بتحلل أرقامه. وفي محاضرة الإكسل ودراسة الحالة، احسب كل رقم بإيدك مرة، الحسابات دي بتيجي في الامتحان.',
+  howSummary: '<b>قبل ما تبدأ</b>كل محاضرة هنا هي نفس الملف المنفصل اللي على الموقع. لو فكرة مش واضحة، ارجع لنفس رقم المحاضرة في الكتاب الكامل.',
+  css: (full) => '.toc a{padding:1.1mm 0;font-size:10.3pt}.toc h1{margin-bottom:4mm}.toc .how{margin-top:4mm;padding:4mm 5mm;font-size:9.3pt;line-height:1.6}' + (full ? 'body{font-size:9.9pt;line-height:1.7}h2{font-size:13.8pt;margin-top:6mm!important}h3{font-size:11pt;margin-top:3.2mm!important}.chapter>*+*{margin-top:2.4mm}td{padding:1.3mm 2.4mm}th{padding:1.5mm 2.4mm}.box{padding:3mm 4mm 3.2mm}' : '')
+};
