@@ -7,6 +7,8 @@ import { spawn } from 'node:child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'out');
 const PORT = Number(process.env.PORT) || 3210;
+// على الجهاز: محلي بس. على Render لازم يفتح لبره، وRender بيحط RENDER=true لوحده
+const HOST = process.env.HOST || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1');
 const URL_ = `http://localhost:${PORT}/`;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -46,4 +48,4 @@ createServer((req, res) => {
   .on('error', (e) => {
     if (e.code === 'EADDRINUSE') { openBrowser(); console.log(`Already running: ${URL_}`); } else throw e;
   })
-  .listen(PORT, '127.0.0.1', () => { console.log(`Running: ${URL_}`); openBrowser(); });
+  .listen(PORT, HOST, () => { console.log(`Running: ${URL_}`); openBrowser(); });
