@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+
+# not part of the site
+10k-websites-skill.zip
+
+# local secrets and logs
+.env*
+*.log

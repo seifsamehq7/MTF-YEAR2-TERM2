@@ -1,0 +1,127 @@
+@page{size:148mm 210mm;margin:18mm 15mm 15mm;background:#f4e9d8}
+@page dark{margin:0;background:#221d18;@top-right{content:none}@top-left{content:none}@bottom-center{content:none}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.4pt/1.78 'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#2c221a}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.45;text-wrap:balance}
+ul,ol{list-style:none;padding:0}
+a{color:inherit;text-decoration:none}
+.en{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.93em;color:#6a5846;white-space:nowrap}
+b{font-weight:600}
+mark{background:none;color:inherit;text-decoration:underline #f5d199 .74em;text-underline-offset:-.5em;text-decoration-skip-ink:none}
+
+/* صفحات غامقة: الغلاف وافتتاح الفصول */
+.dark{page:dark;position:relative;width:148mm;height:210mm;overflow:hidden;break-after:page;color:#f4e9d8;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 95mm 78mm at 50% 24%,rgba(243,181,98,.25),rgba(222,140,70,.09) 46%,transparent 76%),#221d18}
+.front{align-items:center;justify-content:center;text-align:center;padding:14mm 16mm}
+.front .series{font:300 11pt/1.5 Alexandria;color:#f3b562}
+.front .vol{position:relative;width:79mm;height:113mm;margin:9mm 0 10mm;border-radius:2.4mm 1.2mm 1.2mm 2.4mm;background:var(--cloth);padding:10mm 12mm 8mm 8mm;text-align:right;display:flex;flex-direction:column;box-shadow:0 10mm 18mm -4mm rgba(0,0,0,.55),0 1mm 2mm rgba(0,0,0,.35)}
+.front .vol::after{content:"";position:absolute;inset-block:0;right:0;width:5.4mm;border-radius:0 1.2mm 1.2mm 0;background:var(--spine)}
+.front .vol h1{font-weight:700;font-size:21pt;color:#fff3df}
+.front .vol p{font:500 10.5pt/1.6 Alexandria;color:#fff3df}
+.front .about{font-size:10.5pt;line-height:1.85;color:#c9b9a2;max-width:92mm;text-wrap:balance}
+svg.motif{display:block;flex:1;min-height:0;width:100%;color:var(--glow);overflow:visible}
+.motif path,.motif circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.motif .dot{fill:currentColor;stroke:none}.motif .soft{opacity:.42}
+.open{padding:24mm 17mm 18mm}
+.open .num{font:300 64pt/1 Alexandria;color:var(--glow);margin-bottom:5mm}
+.open h1{font-weight:700;font-size:24pt;line-height:1.4}
+.open .src{margin-top:3.5mm;color:#c9b9a2;font-size:10pt}
+.open .lead{margin-top:7mm;font-size:11.2pt;line-height:1.85;max-width:108mm}
+.open ol{margin-top:auto;columns:2;column-gap:9mm;font-size:9.6pt;line-height:1.55;counter-reset:n}
+.open li{counter-increment:n;break-inside:avoid;padding:1.15mm 7mm 1.15mm 0;position:relative;color:#f4e9d8}
+.open li::before{content:counter(n);position:absolute;right:0;color:#f3b562;font:500 9pt/1.7 Alexandria}
+
+/* الفهرس */
+.toc{break-after:page;page:plain}
+.toc h1{font-size:20pt;font-weight:700;margin-bottom:6mm}
+.toc a{display:flex;align-items:baseline;gap:2.5mm;padding:1.75mm 0;font:500 10.8pt/1.5 Alexandria}
+.toc a i{font-style:normal;color:var(--cloth);width:6mm;flex:none}
+.toc a s{flex:1;border-bottom:.35mm dotted #b9a68b;text-decoration:none}
+.toc a u{text-decoration:none;color:#6a5846;font-weight:400}
+.toc .how{margin-top:7mm;padding:5mm 6mm;background:#eadbc3;border-radius:2.4mm;font-size:9.8pt;line-height:1.75}
+.toc .how b{display:block;font:600 10.5pt/1.6 Alexandria}
+.toc .how em{font-style:normal}
+
+/* المتن */
+.chapter>*+*{margin-top:3mm}
+h2{break-after:avoid;font-size:15pt;font-weight:700;color:var(--spine);margin-top:7.5mm!important;padding-top:1.5mm;break-inside:avoid}
+.chapter>h2:first-child{margin-top:0!important}
+h2 em{margin-right:3mm}h2 em,h3 em{display:inline-block;font:500 7.6pt/1 'IBM Plex Sans Arabic';font-style:normal;color:#6a5846;border:.3mm solid #b9a68b;border-radius:4mm;padding:1.1mm 2.4mm;vertical-align:middle;white-space:nowrap}
+h3{break-after:avoid;break-inside:avoid;font-size:11.6pt;font-weight:600;margin-top:4mm!important;padding-top:1.5mm}
+h2+h3{margin-top:1.5mm!important}
+p{orphans:2;widows:2}
+p:has(+ul),p:has(+ol),p:has(+dl),p:has(+table),p:has(+.flow),p:has(+.tree),p:has(+.quad),p:has(+.pyramid),p:has(+.fig){break-after:avoid}
+ul li:first-child,ol li:first-child{break-after:avoid}ul li:last-child,ol li:last-child{break-before:avoid}
+.chapter p+ul,.chapter p+ol,.chapter p+dl,.chapter h3+*,.chapter h2+*{margin-top:1.8mm!important}
+ul li{position:relative;padding:.55mm 4.6mm .55mm 0;break-inside:avoid}
+ul li::before{content:"";position:absolute;right:.3mm;top:3.75mm;width:1.55mm;height:1.55mm;border-radius:50%;background:var(--cloth)}
+ol li{counter-increment:n;position:relative;padding:.6mm 7.4mm .6mm 0;break-inside:avoid}
+ol li::before{content:counter(n);position:absolute;right:0;top:.55mm;color:var(--cloth);font:600 10pt/1.85 Alexandria}
+dl{display:grid;gap:0}
+dl div{break-inside:avoid;padding:1.5mm 0;border-top:.25mm solid #d9c7ab;display:grid;grid-template-columns:36mm 1fr;gap:3mm;align-items:baseline}
+dl div:first-child{border-top:0;padding-top:.6mm}
+dt{font:600 9.8pt/1.6 Alexandria;color:var(--spine)}
+dt .en{display:block;font-size:8.6pt;white-space:normal}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9.4pt;line-height:1.6;border-radius:2mm;overflow:hidden}
+th{background:var(--spine);color:#fff3df;font:500 9.2pt/1.5 Alexandria;text-align:right;padding:2mm 2.8mm}
+th .en{color:#fff3df}
+td{background:#fbf3e6;padding:1.9mm 2.8mm;vertical-align:top;border-top:.25mm solid #e2d1b7}
+td:first-child{font-weight:600}td:first-child:has(ul){font-weight:400}
+td ul li{padding:0 3.4mm 0 0}td ul li::before{top:2.3mm;width:1.2mm;height:1.2mm}
+table.keep{break-inside:avoid}
+tr{break-inside:avoid}thead{display:table-header-group}
+.box{break-inside:avoid;border-radius:2.4mm;padding:3.6mm 4.6mm 3.8mm;background:#eadbc3}
+.box>strong{display:flex;gap:2.5mm;align-items:baseline;font:600 9.4pt/1.6 Alexandria;color:var(--spine);margin-bottom:.8mm}
+.box>strong span{color:#2c221a;font-weight:500}
+.box>*+*{margin-top:1.6mm}
+.box.def{background:#fbf3e6}
+.box.def p{font-size:10.8pt;line-height:1.8}
+.box.easy{background:#efd9ae}.box.easy>strong{color:#7a5010}
+.box.note{background:#2d261f;color:#f4e9d8}.box.note>strong{color:#f3b562}.box.note>strong span{color:#f4e9d8}
+.box.note mark{color:#fff3df;text-decoration-color:#6b4d26}.box.easy mark{text-decoration-color:#f3c274}.box.trap mark{text-decoration-color:#f4bd84}
+.box.note .en{color:#c9b9a2}
+.box.trap{background:#f0cdb9}.box.trap>strong{color:#8c3827}
+.box.law{background:#fbf3e6;text-align:center}.box.law>strong{justify-content:center}.box.law p{font:500 11.2pt/1.8 Alexandria}
+.box.solve{background:#fbf3e6}
+.box.mine{background:#fffaf1;border:.45mm dashed var(--cloth)}.box.mine>strong{color:var(--cloth)}.box.mine>strong span{color:#2c221a}
+.box table{margin-top:1.4mm}
+.box:has(table),.box.long{break-inside:auto}
+.box>strong{break-after:avoid}
+.flow{display:flex;gap:1.2mm;align-items:stretch;font-size:9.4pt;line-height:1.45;break-inside:avoid}
+.flow span{flex:0 1 auto;display:grid;place-items:center;background:#fbf3e6;border-radius:1.8mm;padding:1.7mm 2.6mm;font-weight:500;text-align:center;text-wrap:balance}
+.flow i{flex:none;align-self:center;width:3mm;height:3mm;border-left:.5mm solid var(--cloth);border-bottom:.5mm solid var(--cloth);transform:rotate(45deg) scale(.7)}
+.flow.long{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1.6mm 4.4mm}
+.flow.long span{position:relative}
+.flow.long span:not(:last-child)::after{content:"";position:absolute;left:-3.6mm;top:50%;width:2.1mm;height:2.1mm;margin-top:-1.05mm;border-left:.5mm solid var(--cloth);border-bottom:.5mm solid var(--cloth);transform:rotate(45deg)}
+.flow.long span.end::after{display:none}
+.pyramid{display:grid;gap:1mm;justify-items:center;break-inside:avoid}
+.pyramid div{background:var(--cloth);color:#fff3df;text-align:center;padding:1.7mm 3mm;border-radius:1.2mm;font:500 9.4pt/1.5 Alexandria}
+.tree{break-inside:avoid;font-size:9.4pt;line-height:1.5}
+.tree .root{width:max-content;margin:0 auto 2.5mm;background:var(--spine);color:#fff3df;border-radius:1.8mm;padding:1.6mm 5mm;font:500 10pt/1.5 Alexandria}
+.tree .kids{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2mm}
+.tree .kids div{background:#fbf3e6;border-radius:1.8mm;padding:2.4mm 2.6mm}
+.tree .kids b{display:block;font:600 9.4pt/1.5 Alexandria;color:var(--spine);margin-bottom:.8mm}
+.tree .kids span{display:block}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:2mm;break-inside:avoid;font-size:9.4pt;line-height:1.6}
+.quad div{background:#fbf3e6;border-radius:1.8mm;padding:2.6mm 3.2mm}
+.quad b{font:600 10pt/1.6 Alexandria;color:var(--spine)}
+.fig{break-inside:avoid}
+.plc{display:block;width:100%}
+.plc path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plc .axis{stroke:#8b7964;stroke-width:1.4}.plc .sep{stroke:#cdb999;stroke-width:1;stroke-dasharray:3 4}.plc .curve{stroke:var(--cloth);stroke-width:3.4}
+.plc text{font:500 11px Alexandria;fill:#2c221a;text-anchor:middle}.plc .ax{text-anchor:start;fill:#6a5846;font-weight:400;font-size:10px}
+.brk{break-after:page;margin:0!important;height:0}
+
+.gr{display:block;width:100%;overflow:visible}.pair{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:3mm;break-inside:avoid}.pair .fig{margin:0}
+.gr path{fill:none;stroke-linecap:round;stroke-linejoin:round}.gr .axis{stroke:#5d4c3b;stroke-width:1.5}
+.gr .cv{stroke-width:2.8}.gr .cv.s1{stroke:var(--cloth)}.gr .cv.s2{stroke:var(--spine);stroke-width:2.4}.gr .cv.s3{stroke:#a8957d;stroke-width:2;stroke-dasharray:5 5}
+.gr .guide{stroke:#b9a487;stroke-width:1;stroke-dasharray:3 3}.gr .tick{stroke:#8b7964;stroke-width:1}.gr .arr{stroke:#7a6550;stroke-width:1.6}
+.gr .pt{fill:#2c221a}.gr .pt.s2{fill:var(--spine)}.gr .pt.s3{fill:#fff;stroke:#2c221a;stroke-width:1.4}
+.gr text{font:500 10.5px Alexandria;fill:#2c221a;direction:rtl;text-anchor:end}.gr .lb.s1{fill:var(--spine)}.gr .lb.s2{fill:var(--spine)}.gr .lb.s3{fill:#6a5846}
+.gr .lb{text-anchor:end}.gr .lb.at{text-anchor:middle}.gr .ax{fill:#6a5846;font-weight:400;font-size:9.5px;text-anchor:end}.gr .ax.xl{text-anchor:start}
+.gr .o{font-size:10px;fill:#6a5846;text-anchor:middle}.gr .tk{font:400 8.5px Alexandria;fill:#6a5846;text-anchor:middle;direction:ltr}.gr .tk.y{text-anchor:end}
+
+.pair.n2 .gr text{font-size:16px}.pair.n2 .gr .ax{font-size:14px}.pair.n2 .gr .o{font-size:14px}
+.pair.n3 .gr text{font-size:20px}.pair.n3 .gr .ax{font-size:17px}.pair.n3 .gr .o{font-size:17px}
+.pair .gr .cv{stroke-width:3.4}.pair .gr .cv.s3{stroke-width:2.6}.pair .gr .pt{r:5px}
