@@ -5,8 +5,9 @@ import Bar, { Back } from './Bar';
 import Motif from './Motif';
 import Video from './Video';
 import { clothVars, getSubject, hasExam } from '@/data';
+import { shelfHref, termTitle, yearTitle } from '@/data/library';
 import { arrived } from '@/lib/book';
-import { saveProgress, useProgress } from '@/lib/progress';
+import { savePlace, saveProgress, useProgress } from '@/lib/progress';
 import { examHref, SIZE } from '@/lib/exam';
 import { questionsText } from '@/lib/text';
 
@@ -21,11 +22,12 @@ export default function Subject({ id }) {
   const big = exam && s.questions.length > SIZE;
   const sheet = useRef(null);
   useEffect(() => arrived('page', sheet.current, id), [id]);
+  useEffect(() => savePlace(shelfHref(id)), [id]);
   useEffect(() => { if (s.ready) saveProgress(id, { opened: true }); }, [id, s.ready]);
 
   return (
     <div className="wrap sub" style={clothVars(s)}>
-      <Bar href="/" label="كل المواد" />
+      <Bar href={shelfHref(id)} label={`مواد ${yearTitle(s.year)}، ${termTitle(s.term)}`} />
       <div className="openbook">
       <article className="sheet" ref={sheet}>
       <header className="head">
@@ -59,7 +61,7 @@ export default function Subject({ id }) {
         </section>
       )}
 
-      <p className="shut"><Back href="/">اقفل الكتاب وارجع للمواد</Back></p>
+      <p className="shut"><Back href={shelfHref(id)}>اقفل الكتاب وارجع للمواد</Back></p>
       </article>
       </div>
     </div>

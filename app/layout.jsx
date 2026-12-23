@@ -9,10 +9,11 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
 import './globals.css';
+import Footer from '@/components/Footer';
 
 export const metadata = {
   title: 'شرح منهج علوم إدارية في 7 أيام',
-  description: 'خمس مواد، كل مادة بفيديو شرح وكتاب كامل وملخص وامتحان.'
+  description: 'اختار فرقتك وترمك، وذاكر كل مادة من كتاب كامل وملخص وفيديو شرح وامتحان.'
 };
 export const viewport = { themeColor: '#221d18' };
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }) {
         <a className="skip" href="#main">روح للمحتوى</a>
         <div className="lamp" aria-hidden="true" />
         <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
       </body>
     </html>
   );
