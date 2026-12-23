@@ -95,7 +95,7 @@ export default function Library() {
           <Title className="title">شرح منهج علوم إدارية <span className="seven">في 7 أيام</span></Title>
           <p>اختار فرقتك وترمك، وهتلاقي كل مادة كتاب مستنيك: شرح وملخص وفيديو وامتحان.</p>
           <button className="btn" type="button" onClick={() => stage.current.toYears()}>اختار فرقتك</button>
-          <span className="resume">{saved.term && <Link href={placeHref(saved)} scroll={false}>كمّل من {yearTitle(saved.year)}، {termTitle(saved.term)}</Link>}</span>
+          <span className="resume">{saved.term && subjectsIn(saved.year, saved.term).length > 0 && <Link href={placeHref(saved)} scroll={false}>كمّل من {yearTitle(saved.year)}، {termTitle(saved.term)}</Link>}</span>
         </header>
 
         <p className="caption" aria-hidden="true">كل ورقة بترجع مكانها</p>
