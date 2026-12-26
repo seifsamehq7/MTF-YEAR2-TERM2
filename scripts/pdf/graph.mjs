@@ -1,26 +1,27 @@
 /* رسم بياني اقتصادي من سطر واحد:
    !!graph X=0..6/1 الإنتاج الزراعي | Y=0..32 الإنتاج الصناعي | ~ المنحنى: 0,30 1,28 2,25 | . أ: 0,30 | .+ ن: 3,21 | - خط: 0,10 10,0 | > : 1,2 3,4 | " نص: 2,5
    ~ منحنى ناعم، - خط مستقيم (الرقم بعدهم 2 أو 3 = لون تاني أو متقطع)، . نقطة، .+ نقطة بخطوط للمحورين، > سهم، " كلام حر.
-   الكلام يتحط عند آخر نقطة، أو عند label@x,y لو اتكتب كده. h=230 يغير الطول. */
+   الكلام يتحط عند آخر نقطة، أو عند label@x,y لو اتكتب كده. h=230 يغير الطول، وt=عنوان فوق الرسم. */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const num = (s) => s.trim().split(/\s+/).filter(Boolean).map((p) => p.split(',').map(Number));
 
 export function graph(src) {
   const parts = src.split(' | ').map((s) => s.trim()).filter(Boolean);
   const ax = { X: { a: 0, b: 10, step: 0, label: '' }, Y: { a: 0, b: 10, step: 0, label: '' } };
-  let H = 190, W = 400; const items = [];
+  let H = 190, W = 400, cap = ''; const items = [];
   for (const p of parts) {
     let m;
     if ((m = p.match(/^([XY])=(-?[\d.]+)\.\.(-?[\d.]+)(?:\/([\d.]+))?\s*(.*)$/))) ax[m[1]] = { a: +m[2], b: +m[3], step: +(m[4] || 0), label: m[5] };
     else if ((m = p.match(/^h=(\d+)$/))) H = +m[1];
     else if ((m = p.match(/^w=(\d+)$/))) W = +m[1];
+    else if ((m = p.match(/^t=(.+)$/))) cap = m[1];
     else if ((m = p.match(/^(~|-|\.\+|\.|>|")(\d?)\s*([^:]*):\s*(.*)$/))) {
       let [, kind, style, label, rest] = m, at = null;
       const lm = label.match(/^(.*?)@(-?[\d.]+),(-?[\d.]+)$/); if (lm) { label = lm[1]; at = [+lm[2], +lm[3]]; }
       items.push({ kind, style: style || '1', label: label.trim(), pts: num(rest), at });
     }
   }
-  const L = 30, R = W < 320 ? 30 : 74, T = 16, B = 28;
+  const L = 30, R = W < 320 ? 30 : 74, T = cap ? 34 : 16, B = 28;
   const sx = (x) => L + ((x - ax.X.a) / (ax.X.b - ax.X.a)) * (W - L - R);
   const sy = (y) => T + (1 - (y - ax.Y.a) / (ax.Y.b - ax.Y.a)) * (H - T - B);
   const P = (q) => [sx(q[0]), sy(q[1])];
@@ -49,6 +50,7 @@ export function graph(src) {
   };
   const out = [];
   const x0 = sx(ax.X.a), y0 = sy(ax.Y.a);
+  if (cap) out.push(`<text class="lb s1 at" x="${f((L + W - R) / 2)}" y="11">${esc(cap)}</text>`);
   out.push(`<path class="axis" d="M${f(x0)} ${T - 6}V${f(y0)}H${W - R + Math.min(R - 6, 34)}"/>`);
   out.push(`<text class="ax" x="${f(x0) + 6}" y="${T - 2}">${esc(ax.Y.label)}</text>`);
   out.push(`<text class="ax xl" x="${W - R + Math.min(R - 6, 34)}" y="${f(y0) + 22}">${esc(ax.X.label)}</text>`);

@@ -46,7 +46,7 @@ export default function Subject({ id }) {
       <section className="test">
         <div>
           <h2>امتحان المادة</h2>
-          <p>{!exam ? 'هيتفتح بعد ما محتوى المادة يخلص.' : p.best != null ? `أحسن درجة ليك ${p.best}%. آخر مرة جبت ${p.lastScore}%.` : big ? `${questionsText(SIZE)} من كل الفصول، وكل إجابة معاها شرحها. كل مرة بتطلعلك أسئلة مختلفة.` : `${questionsText(s.questions.length)} على المنهج كله، وكل إجابة معاها شرحها.`}</p>
+          <p>{!exam ? (s.ready ? 'أسئلة المادة لسه بتتجهز.' : 'هيتفتح بعد ما محتوى المادة يخلص.') : p.best != null ? `أحسن درجة ليك ${p.best}%. آخر مرة جبت ${p.lastScore}%.` : big ? `${questionsText(SIZE)} من كل الفصول، وكل إجابة معاها شرحها. كل مرة بتطلعلك أسئلة مختلفة.` : `${questionsText(s.questions.length)} على المنهج كله، وكل إجابة معاها شرحها.`}</p>
         </div>
         {exam && <div className="starts">
           <Link className="btn" href={examHref(id)}>{p.best != null ? 'امتحن تاني' : 'ابدأ الامتحان'}</Link>
@@ -57,7 +57,7 @@ export default function Subject({ id }) {
       {s.chapters?.length > 0 && (
         <section className="chapters">
           <h2>{s.chapterLabel || 'فصول المنهج'}</h2>
-          <ol>{s.chapters.map((c, i) => <li key={c.title}><i>{i + 1}</i><div><h3>{c.title}</h3>{c.about && <p>{c.about}</p>}</div>{(exam || c.pdf) && <span className="chlinks">{c.pdf && <a className="drill" href={c.pdf} target="_blank" rel="noopener" aria-label={`ملف ${c.title} PDF`}>ملف المحاضرة</a>}{exam && <Link className="drill" href={examHref(id, i + 1)} aria-label={`أسئلة فصل ${c.title}`}>أسئلة الفصل</Link>}</span>}</li>)}</ol>
+          <ol>{s.chapters.map((c, i) => <li key={c.title}><i>{i + 1}</i><div><h3>{c.title}</h3>{c.about && <p>{c.about}</p>}</div>{(exam || c.pdf) && <span className="chlinks">{c.pdf && <a className="drill" href={c.pdf} target="_blank" rel="noopener" aria-label={`ملف ${c.title} PDF`}>{s.chapterFile || 'ملف المحاضرة'}</a>}{exam && <Link className="drill" href={examHref(id, i + 1)} aria-label={`أسئلة فصل ${c.title}`}>أسئلة الفصل</Link>}</span>}</li>)}</ol>
         </section>
       )}
 

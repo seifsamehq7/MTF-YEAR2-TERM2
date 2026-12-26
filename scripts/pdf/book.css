@@ -113,7 +113,7 @@ tr{break-inside:avoid}thead{display:table-header-group}
 .plc text{font:500 11px Alexandria;fill:#2c221a;text-anchor:middle}.plc .ax{text-anchor:start;fill:#6a5846;font-weight:400;font-size:10px}
 .brk{break-after:page;margin:0!important;height:0}
 
-.gr{display:block;width:100%;overflow:visible}.pair{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:3mm;break-inside:avoid}.pair .fig{margin:0}
+.gr{display:block;width:100%;overflow:visible}.pair{display:inline-grid;width:100%;vertical-align:top;grid-template-columns:repeat(var(--n,2),1fr);gap:3mm;break-inside:avoid}.pair .fig{margin:0}
 .gr path{fill:none;stroke-linecap:round;stroke-linejoin:round}.gr .axis{stroke:#5d4c3b;stroke-width:1.5}
 .gr .cv{stroke-width:2.8}.gr .cv.s1{stroke:var(--cloth)}.gr .cv.s2{stroke:var(--spine);stroke-width:2.4}.gr .cv.s3{stroke:#a8957d;stroke-width:2;stroke-dasharray:5 5}
 .gr .guide{stroke:#b9a487;stroke-width:1;stroke-dasharray:3 3}.gr .tick{stroke:#8b7964;stroke-width:1}.gr .arr{stroke:#7a6550;stroke-width:1.6}
@@ -125,3 +125,5 @@ tr{break-inside:avoid}thead{display:table-header-group}
 .pair.n2 .gr text{font-size:16px}.pair.n2 .gr .ax{font-size:14px}.pair.n2 .gr .o{font-size:14px}
 .pair.n3 .gr text{font-size:20px}.pair.n3 .gr .ax{font-size:17px}.pair.n3 .gr .o{font-size:17px}
 .pair .gr .cv{stroke-width:3.4}.pair .gr .cv.s3{stroke-width:2.6}.pair .gr .pt{r:5px}
+th mark{text-decoration:none}
+.box.note td{color:#2c221a}.box.note td mark{color:inherit;text-decoration-color:#f5d199}

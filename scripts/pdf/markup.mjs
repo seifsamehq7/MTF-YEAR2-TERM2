@@ -9,7 +9,7 @@ const split = (s, by) => s.split(by).map((x) => x.trim()).filter(Boolean);
 const cell = (s) => { const p = split(s, ' ; ').map(inline); return p.length > 1 ? `<ul>${p.map((x) => `<li>${x}</li>`).join('')}</ul>` : p.join(''); };
 
 const BOX = {
-  def: 'تعريف', ex: 'مثال', easy: 'ببساطة', note: 'الدكتور والكتاب', trap: 'خد بالك', law: 'القانون', solve: 'مسألة محلولة', mine: 'مثال من عندي'
+  def: 'تعريف', ex: 'مثال', easy: 'ببساطة', note: 'الدكتور والكتاب', trap: 'خد بالك', law: 'القانون', solve: 'مسألة محلولة', mine: 'مثال من عندي', mail: 'نموذج'
 };
 
 const PLC = () => `<figure class="fig"><svg viewBox="0 0 420 190" class="plc" role="img" aria-label="منحنى دورة حياة المنتج">

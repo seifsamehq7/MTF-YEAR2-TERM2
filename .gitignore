@@ -4,6 +4,7 @@ out/
 
 # not part of the site
 10k-websites-skill.zip
+/عينة الصوت/
 
 # local secrets and logs
 .env*
