@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse, inline } from './markup.mjs';
+import { contact } from '../../data/contact.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const [id = 'marketing', only] = process.argv.slice(2);
@@ -30,7 +31,8 @@ function load(kind) {
 
 function page(kind, ch, pages, lec) {
   const full = kind === 'full', title = lec ? `${unit} ${lec.n}` : full ? 'الكتاب الكامل' : 'ملخص ليلة الامتحان';
-  const margins = (name, label) => `@page ${name}{@top-right{content:"${q(label)}";font:500 7.8pt Alexandria;color:${cfg.spine};padding-top:3mm}@top-left{content:"${q(cfg.title)}";font:400 7.8pt 'IBM Plex Sans Arabic';color:#6a5846;padding-top:3mm}@bottom-center{content:counter(page);font:500 8.6pt Alexandria;color:#6a5846}}`;
+  const foot = `font:500 7.8pt 'IBM Plex Sans Arabic';color:${cfg.spine};white-space:nowrap`;
+  const margins = (name, label) => `@page ${name}{@top-right{content:"${q(label)}";font:500 7.8pt Alexandria;color:${cfg.spine};padding-top:3mm}@top-left{content:"${q(cfg.title)}";font:400 7.8pt 'IBM Plex Sans Arabic';color:#6a5846;padding-top:3mm}@bottom-center{content:counter(page);font:500 8.6pt Alexandria;color:#6a5846}@bottom-right{content:"واتساب \u2066${contact.phone}\u2069";${foot}}@bottom-left{content:"إنستجرام وتيك توك \u2066${contact.user}\u2069";${foot}}}`;
   const body = ch.map((c) => `${full ? `<section class="dark open" id="c${c.n}"><div class="num">${c.n}</div><h1>${inline(c.title)}</h1><p class="src">${inline(c.source || '')}</p><p class="lead">${inline(c.lead || '')}</p><ol>${c.sections.map((s) => `<li><a href="#${s.id}">${inline(s.title)}</a></li>`).join('')}</ol></section>` : ''}
 <section class="chapter" style="page:c${c.n};${full ? 'break-after:page' : c.n < ch.length ? 'break-after:page' : ''}">${full ? '' : `<h1 class="sum" id="c${c.n}"><i>${c.n}</i>${inline(c.title)}</h1>`}${c.html}</section>`).join('\n');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${cfg.title}: ${title}</title><style>${fonts}
@@ -42,7 +44,7 @@ h1.sum{display:flex;gap:4mm;align-items:baseline;font-size:17pt;font-weight:700}
 ${cfg.css ? cfg.css(full) : ''}
 ${full ? '' : 'h2{margin-top:3.1mm!important;font-size:12.6pt}h3{font-size:10.6pt;margin-top:2mm!important}body{font-size:9.8pt;line-height:1.7}.chapter>*+*{margin-top:2.2mm}td{padding:1.35mm 2.8mm}th{padding:1.6mm 2.8mm}'}
 </style></head><body>
-<section class="dark front"><p class="series">${lec ? cfg.title : cfg.series || 'شرح منهج علوم إدارية في 7 أيام'}</p><div class="vol"><h1>${lec ? title : cfg.title}</h1>${motif}<p>${lec ? inline(lec.title) : title}</p></div><p class="about">${lec ? inline(lec.lead || '') : full ? cfg.aboutFull : cfg.aboutSummary}</p></section>
+<section class="dark front"><p class="series">${lec ? cfg.title : cfg.series || 'شرح منهج علوم إدارية في 7 أيام'}</p><div class="vol"><h1>${lec ? title : cfg.title}</h1>${motif}<p>${lec ? inline(lec.title) : title}</p></div><p class="about">${lec ? inline(lec.lead || '') : full ? cfg.aboutFull : cfg.aboutSummary}</p><p class="contact"><a href="${contact.whatsapp}">واتساب <bdi dir="ltr">${contact.phone}</bdi></a><a href="${contact.instagram}">إنستجرام وتيك توك <bdi dir="ltr">${contact.user}</bdi></a></p></section>
 ${lec ? '' : `<section class="toc"><h1>الفهرس</h1>${ch.map((c) => `<a href="#c${c.n}"><i>${c.n}</i>${inline(c.title)}<s></s><u>${pages[`c${c.n}`] ?? ''}</u></a>`).join('')}<div class="how">${full ? cfg.howFull : cfg.howSummary}</div></section>`}
 ${body}</body></html>`;
 }
@@ -57,7 +59,7 @@ function destinations(pdf) {
   return { at, total: order.length };
 }
 
-const PORT = 9477, prof = mkdtempSync(join(tmpdir(), 'pdf-'));
+const PORT = Number(process.env.PDF_PORT) || 9477, prof = mkdtempSync(join(tmpdir(), 'pdf-'));
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
 let tab; for (let k = 0; k < 60 && !tab; k++) { try { tab = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find((x) => x.type === 'page'); } catch {} if (!tab) await new Promise((r) => setTimeout(r, 200)); }
