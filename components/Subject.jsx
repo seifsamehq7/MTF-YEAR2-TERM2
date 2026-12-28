@@ -4,7 +4,9 @@ import Link from 'next/link';
 import Bar, { Back } from './Bar';
 import Motif from './Motif';
 import Video from './Video';
+import Clips from './Clips';
 import { clothVars, getSubject, hasExam } from '@/data';
+import { clipsOf } from '@/data/videos';
 import { shelfHref, termTitle, yearTitle } from '@/data/library';
 import { arrived } from '@/lib/book';
 import { savePlace, saveProgress, useProgress } from '@/lib/progress';
@@ -18,7 +20,7 @@ function FileCard({ href, title, note }) {
 }
 
 export default function Subject({ id }) {
-  const s = getSubject(id), p = useProgress()[id] || {}, exam = hasExam(s);
+  const s = getSubject(id), p = useProgress()[id] || {}, exam = hasExam(s), clips = clipsOf(id);
   const big = exam && s.questions.length > SIZE;
   const sheet = useRef(null);
   useEffect(() => arrived('page', sheet.current, id), [id]);
@@ -36,7 +38,7 @@ export default function Subject({ id }) {
       </header>
 
       <div className="parts">
-        {s.video ? <Video video={s.video} lessons={s.lessons} subject={s.title} /> : <div className="file off"><b>فيديو الشرح</b><span>لسه بيتجهز</span></div>}
+        {clips ? <Clips id={id} clips={clips} subject={s.title} /> : s.video ? <Video video={s.video} lessons={s.lessons} subject={s.title} /> : <div className="file off"><b>فيديو الشرح</b><span>لسه بيتجهز</span></div>}
         <div className="files">
           <FileCard href={s.files?.full} title="الكتاب الكامل" note={s.files?.fullNote || 'PDF: المنهج كله بشرح مبسط'} />
           <FileCard href={s.files?.summary} title="الملخص" note={s.files?.summaryNote || 'PDF: لليلة الامتحان'} />

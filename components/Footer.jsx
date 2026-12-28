@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { readPlace } from '@/data/library';
 
-const CHAT = 'https://wa.me/201007870386';
+const CHAT = 'https://wa.me/201003533554';
 const Name = () => <bdi dir="ltr">Seif Sameh</bdi>;
 const Bubble = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -23,7 +23,8 @@ export default function Footer() {
 
   if (!library) return (
     <footer className="gift-line">
-      <p>هدية من <Name /> لطلاب المعهد العالي للعلوم الإدارية في جناكليس.</p>
+      <p>هدية من <Name /> لأي طالب في منهج تجارة أو علوم إدارية أو نظم معلومات، أو أي منهج مشابه.</p>
+      <p>وأنا غير مسؤول عن الاختلافات بين المقررات العامة وشرح الدكتور.</p>
       <a href={CHAT} target="_blank" rel="noopener"><Bubble />واتساب</a>
     </footer>
   );
@@ -34,11 +35,12 @@ export default function Footer() {
         <div className="top">
           <span className="ribbon" aria-hidden="true" />
           <h2>إهداء</h2>
-          <p className="words">الموقع ده هدية من <strong><Name /></strong> لطلاب المعهد العالي للعلوم الإدارية في جناكليس، ولأي طالب بيدرس نفس المحتوى التعليمي.</p>
+          <p className="words">الموقع ده هدية من <strong><Name /></strong> لأي طالب في منهج تجارة أو علوم إدارية أو نظم معلومات، أو أي منهج مشابه.</p>
+          <p className="note">وأنا غير مسؤول عن الاختلافات بين المقررات العامة وشرح الدكتور.</p>
           <div className="reach">
             <p>للتواصل</p>
             <a className="btn" href={CHAT} target="_blank" rel="noopener"><Bubble />كلمني على واتساب</a>
-            <bdi dir="ltr">+20 100 787 0386</bdi>
+            <span><bdi dir="ltr">+20 100 353 3554</bdi> (واتساب فقط)</span>
           </div>
         </div>
       </div>
