@@ -1,6 +1,7 @@
 'use client';
 import { useState, useSyncExternalStore } from 'react';
 import { clipSrc, clipPoster } from '@/data/videos';
+import { fileAt } from '@/lib/base';
 
 /* فيديوهاتنا من R2: فيديو لكل فصل، ولما واحد يخلص اللي بعده بيشتغل لوحده */
 const watchOnline = (f) => { addEventListener('online', f); addEventListener('offline', f); return () => { removeEventListener('online', f); removeEventListener('offline', f); }; };
@@ -20,12 +21,12 @@ export default function Clips({ id, clips, subject }) {
         <div className="video off"><p>{online ? 'الفيديو ده مش راضي يفتح دلوقتي. جرّب كمان شوية.' : 'الفيديو محتاج نت. الكتاب والملخص والامتحان بيشتغلوا من غيره.'}</p></div>
       ) : playing ? (
         <div className="video">
-          <video key={at} src={clipSrc(id, at)} poster={clipPoster(id, at)} title={`${subject}: ${now.title}`} controls autoPlay playsInline preload="metadata"
+          <video key={at} src={clipSrc(id, at)} poster={fileAt(clipPoster(id, at))} title={`${subject}: ${now.title}`} controls autoPlay playsInline preload="metadata"
             onError={() => setBroken(true)} onEnded={() => { if (at + 1 < clips.length) play(at + 1); }} />
         </div>
       ) : (
         <button className="video clip" type="button" onClick={() => play(at)} aria-label={`شغّل ${now.title}`}>
-          <span className="thumb" style={{ backgroundImage: `url(${clipPoster(id, at)})` }} />
+          <span className="thumb" style={{ backgroundImage: `url(${fileAt(clipPoster(id, at))})` }} />
           <span className="play"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg></span></span>
         </button>
       )}

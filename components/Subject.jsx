@@ -12,10 +12,11 @@ import { arrived } from '@/lib/book';
 import { savePlace, saveProgress, useProgress } from '@/lib/progress';
 import { examHref, SIZE } from '@/lib/exam';
 import { questionsText } from '@/lib/text';
+import { fileAt } from '@/lib/base';
 
 function FileCard({ href, title, note }) {
   return href
-    ? <a className="file" href={href} target="_blank" rel="noopener"><b>{title}</b><span>{note}</span></a>
+    ? <a className="file" href={fileAt(href)} target="_blank" rel="noopener"><b>{title}</b><span>{note}</span></a>
     : <div className="file off"><b>{title}</b><span>لسه بيتجهز</span></div>;
 }
 
@@ -59,7 +60,7 @@ export default function Subject({ id }) {
       {s.chapters?.length > 0 && (
         <section className="chapters">
           <h2>{s.chapterLabel || 'فصول المنهج'}</h2>
-          <ol>{s.chapters.map((c, i) => <li key={c.title}><i>{i + 1}</i><div><h3>{c.title}</h3>{c.about && <p>{c.about}</p>}</div>{(exam || c.pdf) && <span className="chlinks">{c.pdf && <a className="drill" href={c.pdf} target="_blank" rel="noopener" aria-label={`ملف ${c.title} PDF`}>{s.chapterFile || 'ملف المحاضرة'}</a>}{exam && <Link className="drill" href={examHref(id, i + 1)} aria-label={`أسئلة فصل ${c.title}`}>أسئلة الفصل</Link>}</span>}</li>)}</ol>
+          <ol>{s.chapters.map((c, i) => <li key={c.title}><i>{i + 1}</i><div><h3>{c.title}</h3>{c.about && <p>{c.about}</p>}</div>{(exam || c.pdf) && <span className="chlinks">{c.pdf && <a className="drill" href={fileAt(c.pdf)} target="_blank" rel="noopener" aria-label={`ملف ${c.title} PDF`}>{s.chapterFile || 'ملف المحاضرة'}</a>}{exam && <Link className="drill" href={examHref(id, i + 1)} aria-label={`أسئلة فصل ${c.title}`}>أسئلة الفصل</Link>}</span>}</li>)}</ol>
         </section>
       )}
 

@@ -21,8 +21,7 @@ node scripts/serve.mjs --open
 ## النشر على GitHub Pages
 
 ```
-node node_modules/next/dist/bin/next build
 node scripts/pages.mjs push
 ```
 
-بيرفع الموقع المبني بس على ريبو عام لوحده: https://seifsamehq7.github.io
+بيبني الموقع ويرفعه على فرع `gh-pages`، واللينك: https://seifsamehq7.github.io/MTF-YEAR2-TERM2/
