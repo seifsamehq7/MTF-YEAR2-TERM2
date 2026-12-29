@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/MTF-YEAR2-TERM2/_next/static/chunks/29qvskqx-k58d.js"
+3:"/MTF-YEAR2-TERM2/_next/static/chunks/3xk-z5d7ahext.js"
+4:I[39756,["$2","$3"],"default"]
+5:I[37457,["$2","$3"],"default"]
+6:I[76,["$2","$3"],"default"]
+a:"/MTF-YEAR2-TERM2/_next/static/chunks/3m_s_c_eox2id.js"
+b:I[68690,["$2","$3","$a"],"default"]
+13:I[97367,["$2","$3"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2","$3"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2","$3"],"$19"]
+1b:I[27201,["$2","$3"],"IconMark"]
+:HL["/MTF-YEAR2-TERM2/_next/static/chunks/2qia3-vzwqopb.css","style"]
+8:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[null,null,["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$8"}}]]
+10:[["children",{"s":{"n":"year","t":"d","k":"3","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@11","v":"$f","s":"$8"},"c":"$Q12"}]]
+d:[["children",{"s":"year","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@e","v":"$f","s":"$8"},"c":"$Q10"}]]
+9:[["children",{"s":"(library)","h":262240,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/MTF-YEAR2-TERM2/_next/static/chunks/3m_s_c_eox2id.js","async":true}]],[["$","$Lb",null,{}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:2:props:children:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:2:props:children:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:2:props:children:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:2:props:children:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]]}],"p":"$@c","v":null,"s":"$8"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/MTF-YEAR2-TERM2/_next/static/chunks/2qia3-vzwqopb.css","precedence":"next"}],["$","script","script-0",{"src":"/MTF-YEAR2-TERM2/_next/static/chunks/29qvskqx-k58d.js","async":true}],["$","script","script-1",{"src":"/MTF-YEAR2-TERM2/_next/static/chunks/3xk-z5d7ahext.js","async":true}]],["$","html",null,{"lang":"ar","dir":"rtl","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"روح للمحتوى"}],["$","div",null,{"className":"lamp","aria-hidden":"true"}],["$","main",null,{"id":"main","tabIndex":-1,"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","$L6",null,{}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#221d18"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"الفرقة التالتة"}],["$","meta","1",{"name":"description","content":"اختار فرقتك وترمك، وذاكر كل مادة من كتاب كامل وملخص وفيديو شرح وامتحان."}],["$","link","2",{"rel":"icon","href":"/MTF-YEAR2-TERM2/icon.svg?icon.3zrimea50to1l.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$8"}},"u":"$@1d","b":"SAJZILq0gL5UPDdnhapUq"}
+15:null
+8:300
+1d:true
+8:C
+11:"$undefined"
+e:"$undefined"
+c:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"
