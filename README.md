@@ -17,3 +17,12 @@ node scripts/serve.mjs --open
 ## إضافة مواد ترم جديد
 
 زوّد المادة في `SUBJECTS` جوه `data/index.js` بـ`year` و`term` بتوعها، والواجهة هتظبط نفسها. الفرق والترمات في `data/library.js`، والحركة في `lib/stage.js` و`lib/papers.js` و`lib/tome.js`.
+
+## النشر على GitHub Pages
+
+```
+node node_modules/next/dist/bin/next build
+node scripts/pages.mjs push
+```
+
+بيرفع الموقع المبني بس على ريبو عام لوحده: https://seifsamehq7.github.io

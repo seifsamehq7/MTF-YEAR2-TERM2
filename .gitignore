@@ -9,3 +9,6 @@ out/
 # local secrets and logs
 .env*
 *.log
+
+# built copy for GitHub Pages (its own repo)
+.pages/
